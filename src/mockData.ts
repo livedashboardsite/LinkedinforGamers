@@ -6,7 +6,9 @@ import {
   APEX_NEBULA_LOGO, 
   USC_TROJAN_LOGO, 
   CLOUD9_LOGO, 
-  CYBER_ARENA_BANNER 
+  CYBER_ARENA_BANNER,
+  TARIK_AVATAR,
+  AEGIS_AVATAR
 } from './utils/logos';
 
 export const initialProfile: UserProfile = {
@@ -129,7 +131,7 @@ export const initialPosts: Post[] = [
     tags: ['#FreeAgent', '#VCTChallengers', '#ValorantEsports', '#LFG', '#UnrealEngine'],
     media: {
       type: 'image',
-      url: '/assets/banner.jpg',
+      url: CYBER_ARENA_BANNER,
       caption: 'Main Stage VCT NA Open Qualifiers — Nexus Arena'
     },
     reactions: { gg: 342, clutch: 120, vouched: 95, brain: 64 },
@@ -141,7 +143,7 @@ export const initialPosts: Post[] = [
         author: {
           name: 'Tarik "The Major Champ" Celik',
           handle: '@tarik',
-          avatar: 'https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=120&auto=format&fit=crop&q=80',
+          avatar: TARIK_AVATAR,
           rankBadge: 'Major MVP'
         },
         content: 'Huge vouch for Kai. Played multiple 10-mans with him and his mid-round info calling is legitimately Tier 1 level. Whoever signs him is getting an absolute general.',
@@ -153,7 +155,7 @@ export const initialPosts: Post[] = [
         author: {
           name: 'Sentinels Contenders Staff',
           handle: '@sentinels_staff',
-          avatar: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=100&auto=format&fit=crop&q=60',
+          avatar: SENTINELS_LOGO,
           rankBadge: 'Scout'
         },
         content: 'Pleasure working with you this split Kai! Any Tier 2 roster looking for an disciplined IGL should reach out to him immediately.',
@@ -165,7 +167,7 @@ export const initialPosts: Post[] = [
         author: {
           name: 'Elena "Aegis" Rostova',
           handle: '@aegis_3d',
-          avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80',
+          avatar: AEGIS_AVATAR,
           rankBadge: 'Staff Pick'
         },
         content: 'Rooting for you Kai! Let me know if you need custom team jersey renders or streaming overlays.',
@@ -179,7 +181,7 @@ export const initialPosts: Post[] = [
     author: {
       name: 'CyberForge Interactive',
       handle: '@cyberforge_games',
-      avatar: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=120&auto=format&fit=crop&q=80',
+      avatar: CYBERFORGE_LOGO,
       title: 'AAA Indie Studio // Steam Top Wishlist',
       isVerified: true,
       rankBadge: 'Verified Studio'
@@ -209,7 +211,7 @@ export const initialPosts: Post[] = [
         author: {
           name: 'CyberForge Interactive',
           handle: '@cyberforge_games',
-          avatar: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=120&auto=format&fit=crop&q=80',
+          avatar: CYBERFORGE_LOGO,
           rankBadge: 'Studio Dev'
         },
         content: '@vortex_fps Hybrid Iris + custom quantized delta vectors for client projectiles! DM us if you want to test our build.',
@@ -223,7 +225,7 @@ export const initialPosts: Post[] = [
     author: {
       name: 'Tarik "The Major Champ" Celik',
       handle: '@tarik',
-      avatar: 'https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=120&auto=format&fit=crop&q=80',
+      avatar: TARIK_AVATAR,
       title: 'Content Creator & Major Winner // Sentinels',
       isVerified: true,
       rankBadge: 'Major MVP'
@@ -255,7 +257,7 @@ export const initialPosts: Post[] = [
     author: {
       name: 'Elena "Aegis" Rostova',
       handle: '@aegis_3d',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80',
+      avatar: AEGIS_AVATAR,
       title: 'Lead Character & Weapon Artist // Riot Games Alumni',
       isVerified: true,
       rankBadge: 'Staff Pick'

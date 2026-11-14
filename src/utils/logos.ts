@@ -116,3 +116,26 @@ export const CYBER_ARENA_BANNER = `data:image/svg+xml;utf8,${encodeURIComponent(
 </svg>
 `)}`;
 
+// Tarik Creator Avatar (Major MVP Crown Crest)
+export const TARIK_AVATAR = `data:image/svg+xml;utf8,${encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <rect width="100" height="100" rx="50" fill="#1A180E"/>
+  <circle cx="50" cy="50" r="46" stroke="#FBFF12" stroke-width="3"/>
+  <circle cx="50" cy="42" r="18" fill="#2E2812" stroke="#FBFF12" stroke-width="2"/>
+  <path d="M24 82 C24 64 36 60 50 60 C64 60 76 64 76 82" fill="#2E2812" stroke="#FBFF12" stroke-width="2"/>
+  <polygon points="50,18 56,28 66,24 60,34 68,40 50,38 32,40 40,34 34,24 44,28" fill="#FBFF12"/>
+</svg>
+`)}`;
+
+// Elena Aegis Creator Avatar (Sci-Fi Cybernetic Polygon)
+export const AEGIS_AVATAR = `data:image/svg+xml;utf8,${encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <rect width="100" height="100" rx="50" fill="#180A1C"/>
+  <circle cx="50" cy="50" r="46" stroke="#FF206E" stroke-width="3"/>
+  <polygon points="50,18 78,34 78,66 50,82 22,66 22,34" fill="#2A1232" stroke="#00F5D4" stroke-width="2"/>
+  <circle cx="50" cy="50" r="14" fill="#FF206E"/>
+  <circle cx="50" cy="50" r="6" fill="#FFFFFF"/>
+</svg>
+`)}`;
+
+
