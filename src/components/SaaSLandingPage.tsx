@@ -17,6 +17,7 @@ import {
   X
 } from 'lucide-react';
 import { sounds } from '../utils/audio';
+import { VORTEX_AVATAR } from '../utils/logos';
 
 interface SaaSLandingPageProps {
   onLaunchApp: (initialTab?: 'plaza' | 'profile' | 'jobs' | 'guilds' | 'scrims') => void;
@@ -253,7 +254,7 @@ export const SaaSLandingPage: React.FC<SaaSLandingPageProps> = ({
               <div className="mockup-hero-row">
                 <div className="mockup-user-info">
                   <div className="mockup-avatar-wrap">
-                    <img src="/assets/avatar.jpg" alt="Avatar" className="mockup-avatar" />
+                    <img src={VORTEX_AVATAR} alt="Avatar" className="mockup-avatar" />
                     <span className="mockup-lvl">LVL 48</span>
                   </div>
                   <div>

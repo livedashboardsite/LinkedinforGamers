@@ -138,4 +138,127 @@ export const AEGIS_AVATAR = `data:image/svg+xml;utf8,${encodeURIComponent(`
 </svg>
 `)}`;
 
+// Kai "Vortex" Chen Primary Gamer Passport Avatar (Radiant Tactical Cyber-Visor)
+export const VORTEX_AVATAR = `data:image/svg+xml;utf8,${encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="vortexGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#1B0C1E"/>
+      <stop offset="50%" stopColor="#0B1C1A"/>
+      <stop offset="100%" stopColor="#140810"/>
+    </linearGradient>
+    <linearGradient id="visorGlow" x1="20" y1="46" x2="80" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#FF206E"/>
+      <stop offset="50%" stopColor="#FBFF12"/>
+      <stop offset="100%" stopColor="#00F5D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" rx="50" fill="url(#vortexGrad)"/>
+  <circle cx="50" cy="50" r="47" stroke="#FF206E" stroke-width="2.5" stroke-dasharray="4 2"/>
+  
+  <!-- Headset Earcups & Arc -->
+  <path d="M22 46 C22 28 32 18 50 18 C68 18 78 28 78 46" stroke="#495856" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <rect x="18" y="42" width="8" height="20" rx="4" fill="#FF206E"/>
+  <rect x="74" y="42" width="8" height="20" rx="4" fill="#00F5D4"/>
 
+  <!-- Tactical Cyber Visor -->
+  <path d="M28 42 L72 42 L66 58 L34 58 Z" fill="url(#visorGlow)" opacity="0.95"/>
+  <line x1="30" y1="46" x2="70" y2="46" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8"/>
+  <circle cx="50" cy="50" r="2.5" fill="#FFFFFF"/>
+
+  <!-- Chiseled Tactical Collar & Radiant Crest -->
+  <path d="M30 68 L50 62 L70 68 L76 90 L24 90 Z" fill="#1C2724" stroke="#00F5D4" stroke-width="1.5"/>
+  <polygon points="50,68 53,74 59,74 54,78 56,84 50,80 44,84 46,78 41,74 47,74" fill="#FBFF12"/>
+</svg>
+`)}`;
+
+// Clip 01: 1v4 Overtime Ace on Haven Vector Thumbnail (16:9)
+export const CLIP_HAVEN_CLUTCH = `data:image/svg+xml;utf8,${encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 338" fill="none">
+  <defs>
+    <linearGradient id="clip1Grad" x1="0" y1="0" x2="600" y2="338" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#160810"/>
+      <stop offset="50%" stopColor="#250E18"/>
+      <stop offset="100%" stopColor="#0B0D0B"/>
+    </linearGradient>
+    <linearGradient id="clip1Laser" x1="0" y1="0" x2="600" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#FF206E" stopOpacity="0"/>
+      <stop offset="50%" stopColor="#FF206E" stopOpacity="0.8"/>
+      <stop offset="100%" stopColor="#FF206E" stopOpacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="338" fill="url(#clip1Grad)"/>
+  
+  <!-- Tactical Reticle & Crosshairs -->
+  <circle cx="300" cy="160" r="90" stroke="rgba(255,32,110,0.3)" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="300" cy="160" r="50" stroke="#00F5D4" stroke-width="1.5"/>
+  <line x1="200" y1="160" x2="400" y2="160" stroke="#FF206E" stroke-width="1.5"/>
+  <line x1="300" y1="60" x2="300" y2="260" stroke="#FF206E" stroke-width="1.5"/>
+  <circle cx="300" cy="160" r="4" fill="#FBFF12"/>
+  
+  <line x1="0" y1="260" x2="600" y2="260" stroke="url(#clip1Laser)" stroke-width="2"/>
+  
+  <!-- Ace Clutch HUD Banner -->
+  <rect x="220" y="210" width="160" height="32" rx="6" fill="#2E0E18" stroke="#FF206E" stroke-width="1.5"/>
+  <text x="300" y="232" fill="#FBFF12" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle" letter-spacing="3">1v4 ACE CLUTCH</text>
+  
+  <!-- Map Watermark -->
+  <text x="30" y="50" fill="rgba(255,255,255,0.7)" font-family="monospace" font-size="13" font-weight="700" letter-spacing="2">HAVEN A-SITE • OVERTIME MATCH POINT</text>
+  <text x="30" y="70" fill="#00F5D4" font-family="monospace" font-size="11" letter-spacing="1">128 TICK VOD CAPTURE // RADIANT LOBBY</text>
+</svg>
+`)}`;
+
+// Clip 02: UE5 Netcode Rollback Vector Thumbnail (16:9)
+export const CLIP_NETCODE_DEMO = `data:image/svg+xml;utf8,${encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 338" fill="none">
+  <defs>
+    <linearGradient id="clip2Grad" x1="0" y1="0" x2="600" y2="338" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#071916"/>
+      <stop offset="50%" stopColor="#0B2B25"/>
+      <stop offset="100%" stopColor="#06120E"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="338" fill="url(#clip2Grad)"/>
+  
+  <!-- Wireframe Simulation Nodes -->
+  <polygon points="300,70 440,150 300,230 160,150" fill="none" stroke="#00F5D4" stroke-width="2"/>
+  <line x1="300" y1="70" x2="300" y2="230" stroke="#00F5D4" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="160" y1="150" x2="440" y2="150" stroke="#00F5D4" stroke-width="1.5"/>
+  
+  <!-- Delta Waveform -->
+  <path d="M60 270 Q 150 210, 240 270 T 420 270 T 540 270" fill="none" stroke="#FBFF12" stroke-width="2"/>
+  
+  <!-- Engine Tag -->
+  <rect x="210" y="130" width="180" height="36" rx="6" fill="#0C241E" stroke="#00F5D4" stroke-width="1.5"/>
+  <text x="300" y="154" fill="#00F5D4" font-family="monospace" font-size="13" font-weight="800" text-anchor="middle" letter-spacing="2">DETERMINISTIC ROLLBACK</text>
+  
+  <text x="30" y="50" fill="rgba(255,255,255,0.7)" font-family="monospace" font-size="13" font-weight="700" letter-spacing="2">UNREAL ENGINE 5.5 CUSTOM NETWORKING</text>
+  <text x="30" y="70" fill="#FBFF12" font-family="monospace" font-size="11" letter-spacing="1">0.0ms TICK DRIFT • TRANSATLANTIC SYNC</text>
+</svg>
+`)}`;
+
+// Clip 03: VCT Qualifier Ninja Defuse Vector Thumbnail (16:9)
+export const CLIP_NINJA_DEFUSE = `data:image/svg+xml;utf8,${encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 338" fill="none">
+  <defs>
+    <linearGradient id="clip3Grad" x1="0" y1="0" x2="600" y2="338" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#1E1608"/>
+      <stop offset="50%" stopColor="#2E230B"/>
+      <stop offset="100%" stopColor="#0B0D0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="338" fill="url(#clip3Grad)"/>
+  
+  <!-- Spike Diffuser Hologram -->
+  <polygon points="300,60 380,180 300,240 220,180" fill="rgba(251,255,18,0.15)" stroke="#FBFF12" stroke-width="2"/>
+  <circle cx="300" cy="180" r="40" stroke="#FF206E" stroke-width="2"/>
+  <circle cx="300" cy="180" r="6" fill="#FF206E"/>
+  
+  <!-- Countdown Watermark -->
+  <rect x="230" y="215" width="140" height="32" rx="6" fill="#281D06" stroke="#FBFF12" stroke-width="1.5"/>
+  <text x="300" y="237" fill="#FBFF12" font-family="monospace" font-size="14" font-weight="800" text-anchor="middle" letter-spacing="2">0.02s DEFUSED</text>
+  
+  <text x="30" y="50" fill="rgba(255,255,255,0.7)" font-family="monospace" font-size="13" font-weight="700" letter-spacing="2">VCT QUALIFIER ROUND 24</text>
+  <text x="30" y="70" fill="#FF206E" font-family="monospace" font-size="11" letter-spacing="1">SPLIT-SECOND DEFUSE • ADVANCEMENT SECURED</text>
+</svg>
+`)}`;

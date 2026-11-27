@@ -195,7 +195,7 @@ export const LFGJobBoard: React.FC<LFGJobBoardProps> = ({
                   <div className="job-sub-specs">
                     <span className="spec-item spec-salary text-emerald">
                       <DollarSign size={13} className="spec-icon" />
-                      <strong>{job.salary.startsWith('$') ? job.salary.slice(1) : job.salary}</strong>
+                      <strong>{job.salary.replace(/^\$+/, '').trim()}</strong>
                     </span>
                     <span className="spec-item spec-region">
                       <MapPin size={13} className="spec-icon" />

@@ -33,13 +33,29 @@ import type {
 } from './types';
 import { sounds } from './utils/audio';
 
+// Aggressively clear stale legacy localStorage cache from previous prototype builds
+if (typeof window !== 'undefined') {
+  try {
+    const legacyKeys = [
+      'nexus_theme', 'nexus_theme_v2', 'nexus_theme_v3',
+      'nexus_profile', 'nexus_profile_v2', 'nexus_profile_v3',
+      'nexus_posts', 'nexus_posts_v2', 'nexus_posts_v3',
+      'nexus_jobs', 'nexus_jobs_v2', 'nexus_jobs_v3',
+      'nexus_notifications', 'nexus_notifications_v2', 'nexus_notifications_v3'
+    ];
+    legacyKeys.forEach(k => localStorage.removeItem(k));
+  } catch {
+    // storage unavailable
+  }
+}
+
 export const App: React.FC = () => {
   // Theme: Always defaults to 'dark' for the cyberpunk esports aesthetic
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     if (typeof window !== 'undefined') {
       try {
-        const saved = localStorage.getItem('nexus_theme_v3');
-        if (saved === 'light' || saved === 'dark') return saved;
+        const saved = localStorage.getItem('nexus_theme_v4');
+        if (saved === 'dark' || saved === 'light') return saved;
       } catch {
         // storage disabled
       }
@@ -50,7 +66,7 @@ export const App: React.FC = () => {
   useEffect(() => {
     try {
       document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem('nexus_theme_v3', theme);
+      localStorage.setItem('nexus_theme_v4', theme);
     } catch {
       // ignore
     }
@@ -90,21 +106,23 @@ export const App: React.FC = () => {
   const [viewMode, setViewMode] = useState<'landing' | 'app'>('landing');
   const [currentTab, setCurrentTab] = useState<'plaza' | 'profile' | 'jobs' | 'guilds' | 'scrims'>('profile');
   
-  // Persistent State: Profile with schema reconciliation
+  // Persistent State: Profile with schema reconciliation & vector asset enforcement
   const [profile, setProfile] = useState<UserProfile>(() => {
     if (typeof window !== 'undefined') {
       try {
-        const saved = localStorage.getItem('nexus_profile_v3');
+        const saved = localStorage.getItem('nexus_profile_v4');
         if (saved) {
           const parsed = JSON.parse(saved);
           if (parsed && typeof parsed === 'object') {
             return {
               ...initialProfile,
               ...parsed,
+              avatarUrl: initialProfile.avatarUrl,
+              bannerUrl: initialProfile.bannerUrl,
+              clips: initialProfile.clips,
               radarStats: Array.isArray(parsed.radarStats) && parsed.radarStats.length > 0 ? parsed.radarStats : initialProfile.radarStats,
               verifiedAccounts: Array.isArray(parsed.verifiedAccounts) && parsed.verifiedAccounts.length > 0 ? parsed.verifiedAccounts : initialProfile.verifiedAccounts,
               commendations: Array.isArray(parsed.commendations) && parsed.commendations.length > 0 ? parsed.commendations : initialProfile.commendations,
-              clips: Array.isArray(parsed.clips) && parsed.clips.length > 0 ? parsed.clips : initialProfile.clips,
               rosterHistory: Array.isArray(parsed.rosterHistory) && parsed.rosterHistory.length > 0 ? parsed.rosterHistory : initialProfile.rosterHistory,
               hardware: Array.isArray(parsed.hardware) && parsed.hardware.length > 0 ? parsed.hardware : initialProfile.hardware
             };
@@ -119,33 +137,44 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     try {
-      localStorage.setItem('nexus_profile_v3', JSON.stringify(profile));
+      localStorage.setItem('nexus_profile_v4', JSON.stringify(profile));
     } catch {
       // quota or private browsing
     }
   }, [profile]);
 
-  // Persistent State: Posts with schema reconciliation
+  // Persistent State: Posts with schema reconciliation & vector emblem enforcement
   const [posts, setPosts] = useState<Post[]>(() => {
     if (typeof window !== 'undefined') {
       try {
-        const saved = localStorage.getItem('nexus_posts_v3');
+        const saved = localStorage.getItem('nexus_posts_v4');
         if (saved) {
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed) && parsed.length > 0) {
-            return parsed.map((p, idx) => ({
-              ...initialPosts[idx % initialPosts.length],
-              ...p,
-              reactions: {
-                gg: p.reactions?.gg ?? 0,
-                clutch: p.reactions?.clutch ?? 0,
-                vouched: p.reactions?.vouched ?? 0,
-                brain: p.reactions?.brain ?? 0,
-                ...(p.reactions || {})
-              },
-              tags: Array.isArray(p.tags) && p.tags.length > 0 ? p.tags : ['#NexusVerified'],
-              comments: Array.isArray(p.comments) ? p.comments : []
-            }));
+            return parsed.map((p, idx) => {
+              const initialMatch = initialPosts.find(ip => ip.id === p.id) || initialPosts[idx % initialPosts.length];
+              return {
+                ...initialMatch,
+                ...p,
+                author: {
+                  ...p.author,
+                  avatar: initialMatch?.author?.avatar || p.author?.avatar
+                },
+                media: p.media ? {
+                  ...p.media,
+                  url: initialMatch?.media?.url || p.media.url
+                } : undefined,
+                reactions: {
+                  gg: p.reactions?.gg ?? 0,
+                  clutch: p.reactions?.clutch ?? 0,
+                  vouched: p.reactions?.vouched ?? 0,
+                  brain: p.reactions?.brain ?? 0,
+                  ...(p.reactions || {})
+                },
+                tags: Array.isArray(p.tags) && p.tags.length > 0 ? p.tags : ['#NexusVerified'],
+                comments: Array.isArray(p.comments) ? p.comments : []
+              };
+            });
           }
         }
       } catch (err) {
@@ -157,20 +186,28 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     try {
-      localStorage.setItem('nexus_posts_v3', JSON.stringify(posts));
+      localStorage.setItem('nexus_posts_v4', JSON.stringify(posts));
     } catch {
       // quota
     }
   }, [posts]);
 
-  // Persistent State: Jobs with schema reconciliation
+  // Persistent State: Jobs with vector logo enforcement & schema reconciliation
   const [jobs, setJobs] = useState<JobOpportunity[]>(() => {
     if (typeof window !== 'undefined') {
       try {
-        const saved = localStorage.getItem('nexus_jobs_v3');
+        const saved = localStorage.getItem('nexus_jobs_v4');
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed.map((j) => {
+              const initialMatch = initialJobs.find(ij => ij.id === j.id);
+              return {
+                ...j,
+                orgLogo: initialMatch?.orgLogo || j.orgLogo
+              };
+            });
+          }
         }
       } catch (err) {
         console.warn('Reconciled jobs state:', err);
@@ -181,7 +218,7 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     try {
-      localStorage.setItem('nexus_jobs_v3', JSON.stringify(jobs));
+      localStorage.setItem('nexus_jobs_v4', JSON.stringify(jobs));
     } catch {
       // quota
     }
@@ -191,7 +228,7 @@ export const App: React.FC = () => {
   const [notifications, setNotifications] = useState<NotificationItem[]>(() => {
     if (typeof window !== 'undefined') {
       try {
-        const saved = localStorage.getItem('nexus_notifications_v3');
+        const saved = localStorage.getItem('nexus_notifications_v4');
         if (saved) {
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed)) return parsed;
@@ -205,7 +242,7 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     try {
-      localStorage.setItem('nexus_notifications_v3', JSON.stringify(notifications));
+      localStorage.setItem('nexus_notifications_v4', JSON.stringify(notifications));
     } catch {
       // quota
     }

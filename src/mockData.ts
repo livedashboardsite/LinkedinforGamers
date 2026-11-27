@@ -8,7 +8,11 @@ import {
   CLOUD9_LOGO, 
   CYBER_ARENA_BANNER,
   TARIK_AVATAR,
-  AEGIS_AVATAR
+  AEGIS_AVATAR,
+  VORTEX_AVATAR,
+  CLIP_HAVEN_CLUTCH,
+  CLIP_NETCODE_DEMO,
+  CLIP_NINJA_DEFUSE
 } from './utils/logos';
 
 export const initialProfile: UserProfile = {
@@ -22,7 +26,7 @@ export const initialProfile: UserProfile = {
   level: 48,
   currentXp: 14200,
   nextLevelXp: 15000,
-  avatarUrl: '/assets/avatar.jpg',
+  avatarUrl: VORTEX_AVATAR,
   bannerUrl: CYBER_ARENA_BANNER,
   status: 'LFR (Looking for Roster)',
   radarStats: [
@@ -82,7 +86,7 @@ export const initialProfile: UserProfile = {
       game: 'Valorant',
       views: '124.5K',
       duration: '0:42',
-      thumbnail: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&auto=format&fit=crop&q=80',
+      thumbnail: CLIP_HAVEN_CLUTCH,
       category: 'Clutch'
     },
     {
@@ -91,7 +95,7 @@ export const initialProfile: UserProfile = {
       game: 'Indie Dev Showcase',
       views: '48.2K',
       duration: '1:15',
-      thumbnail: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&auto=format&fit=crop&q=80',
+      thumbnail: CLIP_NETCODE_DEMO,
       category: 'Dev Showcase'
     },
     {
@@ -100,7 +104,7 @@ export const initialProfile: UserProfile = {
       game: 'Valorant',
       views: '89.1K',
       duration: '0:35',
-      thumbnail: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&auto=format&fit=crop&q=80',
+      thumbnail: CLIP_NINJA_DEFUSE,
       category: 'Tournament OT'
     }
   ],
@@ -120,7 +124,7 @@ export const initialPosts: Post[] = [
     author: {
       name: 'Kai "Vortex" Chen',
       handle: '@vortex_fps',
-      avatar: '/assets/avatar.jpg',
+      avatar: VORTEX_AVATAR,
       title: 'Tier 1 Valorant IGL // Gameplay Systems Dev',
       isVerified: true,
       rankBadge: 'Radiant #142'
@@ -199,7 +203,7 @@ export const initialPosts: Post[] = [
         author: {
           name: 'Kai "Vortex" Chen',
           handle: '@vortex_fps',
-          avatar: '/assets/avatar.jpg',
+          avatar: VORTEX_AVATAR,
           rankBadge: 'Radiant #142'
         },
         content: '42% packet overhead drop on transatlantic tick replication is incredible. Are you utilizing Iris replication system in UE5.5 or custom buffer serialization?',
@@ -243,7 +247,7 @@ export const initialPosts: Post[] = [
         author: {
           name: 'Kai "Vortex" Chen',
           handle: '@vortex_fps',
-          avatar: '/assets/avatar.jpg',
+          avatar: VORTEX_AVATAR,
           rankBadge: 'Radiant #142'
         },
         content: 'Appreciate the gas Tarik! GG on the Haven OT win, that flash assist was picture perfect.',
